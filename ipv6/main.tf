@@ -51,6 +51,15 @@ data "aws_ssm_parameter" "ecs_amazon_linux_2" {
   name = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
 }
 
+variable "public_key" {
+  type = string
+}
+
+resource "aws_key_pair" "default" {
+  key_name   = "ipv6"
+  public_key = var.public_key
+}
+
 resource "aws_instance" "default" {
 
   subnet_id     = aws_subnet.default.id
@@ -58,6 +67,8 @@ resource "aws_instance" "default" {
   instance_type = "t3.small"
 
   vpc_security_group_ids = [aws_security_group.default.id]
+
+  key_name = aws_key_pair.default.key_name
 
   user_data = <<-EOF
     #!/bin/bash
