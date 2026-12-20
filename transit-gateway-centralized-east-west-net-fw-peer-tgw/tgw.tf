@@ -18,7 +18,7 @@ resource "aws_ec2_transit_gateway_route_table_association" "central" {
 
 
 resource "aws_ec2_transit_gateway_peering_attachment" "external" {
-  transit_gateway_id      = aws_ec2_transit_gateway.default.id
+  transit_gateway_id = aws_ec2_transit_gateway.default.id
 
   peer_region             = "us-east-1"
   peer_transit_gateway_id = module.external.tgw.id

@@ -59,7 +59,7 @@ resource "aws_route_table" "r10_2_0_0_public" {
   }
 
   route {
-    cidr_block = "10.0.0.0/8"
+    cidr_block         = "10.0.0.0/8"
     transit_gateway_id = aws_ec2_transit_gateway.default.id
   }
 }
@@ -109,7 +109,7 @@ resource "aws_route_table_association" "r10_2_0_0_private_sub3" {
 }
 
 resource "aws_eip" "r10_2_0_0_nat_gateway" {
-  vpc        = true
+  domain     = "vpc"
   depends_on = [aws_internet_gateway.r10_2_0_0]
 }
 

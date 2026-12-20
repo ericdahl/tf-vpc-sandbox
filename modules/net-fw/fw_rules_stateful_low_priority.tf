@@ -23,7 +23,7 @@ resource "aws_networkfirewall_rule_group" "stateful_strict_low_priority" {
 
     rules_source {
 
-    rules_string = <<EOF
+      rules_string = <<EOF
 
 # copied from AWS managed rules for Exploits
 # Test case:

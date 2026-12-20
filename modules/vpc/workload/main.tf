@@ -8,8 +8,8 @@ module "base_vpc" {
   tgw_id        = var.tgw_id
 
   availability_zones = var.availability_zones
-  ec2_jumphost_az = var.ec2_jumphost_az
-  ec2_internal_az = var.ec2_internal_az
+  ec2_jumphost_az    = var.ec2_jumphost_az
+  ec2_internal_az    = var.ec2_internal_az
 
   instance_type = var.instance_type
 

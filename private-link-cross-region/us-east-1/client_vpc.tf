@@ -32,7 +32,7 @@ resource "aws_route_table" "client_public" {
 resource "aws_route" "client_vpc_peer" {
   route_table_id = aws_route_table.client_public.id
 
-  destination_cidr_block = var.peer_cidr_block
+  destination_cidr_block    = var.peer_cidr_block
   vpc_peering_connection_id = var.vpc_peering_connection
 }
 

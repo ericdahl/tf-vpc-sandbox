@@ -1,6 +1,6 @@
 resource "aws_security_group" "jumphost_10_2_0_0" {
   vpc_id = aws_vpc.r10_2_0_0.id
-  name = "jumphost_10_2_0_0"
+  name   = "jumphost_10_2_0_0"
 }
 
 resource "aws_security_group_rule" "jumphost_10_2_0_0_egress" {

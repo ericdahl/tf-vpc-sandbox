@@ -1,5 +1,5 @@
 resource "aws_instance" "fw" {
-  ami = data.aws_ami.freebsd.id
+  ami           = data.aws_ami.freebsd.id
   instance_type = "t3.micro"
   subnet_id     = aws_subnet.fw["us-east-1a"].id
 

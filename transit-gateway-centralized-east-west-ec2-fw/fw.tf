@@ -1,5 +1,5 @@
 resource "aws_network_interface" "fw" {
-  subnet_id   = module.vpc_fw.subnets.private["us-east-1a"].id
+  subnet_id = module.vpc_fw.subnets.private["us-east-1a"].id
 
   security_groups = [
     aws_security_group.fw.id,
@@ -13,7 +13,7 @@ resource "aws_network_interface" "fw" {
 }
 
 resource "aws_network_interface" "fw_admin" {
-  subnet_id   = module.vpc_fw.subnets.public["us-east-1a"].id
+  subnet_id = module.vpc_fw.subnets.public["us-east-1a"].id
   security_groups = [
     aws_security_group.fw_admin.id,
   ]
@@ -24,7 +24,7 @@ resource "aws_network_interface" "fw_admin" {
 }
 
 resource "aws_eip" "fw_admin" {
-  vpc = true
+  domain            = "vpc"
   network_interface = aws_network_interface.fw_admin.id
 }
 
@@ -32,7 +32,7 @@ resource "aws_eip" "fw_admin" {
 
 resource "aws_instance" "fw" {
   //  ami           = data.aws_ami.fw.id
-  ami = data.aws_ami.freebsd.id
+  ami           = data.aws_ami.freebsd.id
   instance_type = "m5.large"
 
   network_interface {

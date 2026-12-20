@@ -1,5 +1,5 @@
 resource "aws_instance" "client" {
-    
+
   instance_type          = "t3.small"
   ami                    = data.aws_ssm_parameter.amazon_linux_2.value
   subnet_id              = aws_subnet.client_public["ap-southeast-1a"].id
@@ -8,12 +8,12 @@ resource "aws_instance" "client" {
 }
 
 resource "aws_security_group" "client" {
-    
+
   vpc_id = aws_vpc.client.id
 }
 
 resource "aws_security_group_rule" "client_egress_all" {
-    
+
   security_group_id = aws_security_group.client.id
 
   type        = "egress"
@@ -24,7 +24,7 @@ resource "aws_security_group_rule" "client_egress_all" {
 }
 
 resource "aws_security_group_rule" "client_ingress_ssh_admin" {
-    
+
   security_group_id = aws_security_group.client.id
 
   type        = "ingress"
@@ -35,13 +35,13 @@ resource "aws_security_group_rule" "client_ingress_ssh_admin" {
 }
 
 resource "aws_security_group_rule" "client_ingress_icmp_vpc" {
-  
+
   security_group_id = aws_security_group.client.id
 
-  type        = "ingress"
-  from_port   = -1
-  to_port     = -1
-  protocol    = "icmp"
+  type      = "ingress"
+  from_port = -1
+  to_port   = -1
+  protocol  = "icmp"
   cidr_blocks = [
     aws_vpc.client.cidr_block,
     var.peer_cidr_block
