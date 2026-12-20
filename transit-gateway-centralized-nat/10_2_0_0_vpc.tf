@@ -59,7 +59,7 @@ resource "aws_route_table" "r10_2_0_0_public" {
   }
 
   route {
-    cidr_block = "10.0.0.0/8"
+    cidr_block         = "10.0.0.0/8"
     transit_gateway_id = aws_ec2_transit_gateway.default.id
   }
 

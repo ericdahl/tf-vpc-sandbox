@@ -16,7 +16,7 @@ EOF
 
 resource "aws_iam_role_policy_attachment" "ssm_managed_policy" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
-  role = aws_iam_role.ssm.name
+  role       = aws_iam_role.ssm.name
 }
 
 resource "aws_iam_instance_profile" "ssm" {

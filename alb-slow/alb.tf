@@ -4,12 +4,12 @@ resource "aws_lb" "alb" {
 
   security_groups = [aws_security_group.alb.id]
 
-  subnets = [for s in aws_subnet.public : s.id]
+  subnets      = [for s in aws_subnet.public : s.id]
   idle_timeout = 30
 
   access_logs {
     enabled = true
-    bucket = aws_s3_bucket.alb_logs.bucket
+    bucket  = aws_s3_bucket.alb_logs.bucket
   }
 }
 
@@ -23,7 +23,7 @@ resource "aws_lb_listener" "alb_http_80" {
 
     forward {
       target_group {
-        arn = aws_lb_target_group.lb_target_group.arn
+        arn    = aws_lb_target_group.lb_target_group.arn
         weight = 1
       }
     }
@@ -39,26 +39,26 @@ data "aws_iam_policy_document" "s3_alb_access_logs" {
   statement {
     effect = "Allow"
     principals {
-      type = "AWS"
+      type        = "AWS"
       identifiers = ["arn:aws:iam::127311923021:root"]
     }
     actions = ["s3:PutObject"]
 
     resources = ["${aws_s3_bucket.alb_logs.arn}/*"]
   }
-#{
-#"Version": "2012-10-17",
-#"Statement": [
-#{
-#"Effect": "Allow",
-#"Principal": {
-#"AWS": "arn:aws:iam::elb-account-id:root"
-#},
-#"Action": "s3:PutObject",
-#"Resource": "arn:aws:s3:::bucket-name/prefix/AWSLogs/aws-account-id/*"
-#}
-#]
-#}
+  #{
+  #"Version": "2012-10-17",
+  #"Statement": [
+  #{
+  #"Effect": "Allow",
+  #"Principal": {
+  #"AWS": "arn:aws:iam::elb-account-id:root"
+  #},
+  #"Action": "s3:PutObject",
+  #"Resource": "arn:aws:s3:::bucket-name/prefix/AWSLogs/aws-account-id/*"
+  #}
+  #]
+  #}
 }
 
 resource "aws_s3_bucket_policy" "alb_access" {
@@ -67,9 +67,9 @@ resource "aws_s3_bucket_policy" "alb_access" {
 }
 
 resource "aws_lb_target_group" "lb_target_group" {
-  port = 80
+  port     = 80
   protocol = "HTTP"
-  vpc_id = aws_vpc.default.id
+  vpc_id   = aws_vpc.default.id
 
   health_check {
     interval = 300
@@ -119,7 +119,7 @@ resource "aws_security_group_rule" "alb_ingress_client_public_ip" {
   type     = "ingress"
   protocol = "tcp"
 
-#  source_security_group_id = aws_security_group.client.id
+  #  source_security_group_id = aws_security_group.client.id
   cidr_blocks = ["${aws_instance.client.public_ip}/32"]
 
   from_port = 80

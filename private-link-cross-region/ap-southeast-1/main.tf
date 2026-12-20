@@ -11,5 +11,5 @@ resource "aws_key_pair" "default" {
 
 resource "aws_vpc_peering_connection_accepter" "client" {
   vpc_peering_connection_id = var.vpc_peering_connection
-  auto_accept = true
+  auto_accept               = true
 }

@@ -3,12 +3,12 @@ provider "aws" {
 }
 
 resource "aws_vpc_peering_connection" "default" {
-  vpc_id      = "${aws_vpc.10_1_0_0.id}"
-  peer_vpc_id = "${aws_vpc.10_2_0_0.id}"
+  vpc_id      = aws_vpc.vpc_10_1_0_0.id
+  peer_vpc_id = aws_vpc.vpc_10_2_0_0.id
 }
 
 resource "aws_vpc_peering_connection_accepter" "default" {
-  vpc_peering_connection_id = "${aws_vpc_peering_connection.default.id}"
+  vpc_peering_connection_id = aws_vpc_peering_connection.default.id
   auto_accept               = true
 }
 

@@ -102,7 +102,7 @@ resource "aws_route_table_association" "private_sub3_10_2_0_0" {
 }
 
 resource "aws_eip" "nat_gateway_10_2_0_0" {
-  vpc        = true
+  domain     = "vpc"
   depends_on = [aws_internet_gateway.gw_10_2_0_0]
 }
 

@@ -11,7 +11,7 @@ provider "aws" {
 locals {
   public_subnet_cidrs  = [for s in range(0, 3) : cidrsubnet(aws_vpc.default.cidr_block, 8, s)]
   private_subnet_cidrs = [for s in range(128, 131) : cidrsubnet(aws_vpc.default.cidr_block, 8, s)]
-  fw_subnet_cidrs     = [for s in range(132, 135) : cidrsubnet(aws_vpc.default.cidr_block, 8, s)]
+  fw_subnet_cidrs      = [for s in range(132, 135) : cidrsubnet(aws_vpc.default.cidr_block, 8, s)]
 }
 
 data "aws_ssm_parameter" "amazon_linux_2" {

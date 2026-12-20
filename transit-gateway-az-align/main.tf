@@ -40,8 +40,8 @@ module "vpc_b_c_d" {
   public_key    = var.public_key
 
   availability_zones = ["us-east-1b", "us-east-1c", "us-east-1d"]
-  ec2_internal_az = "us-east-1b"
-  ec2_jumphost_az = "us-east-1b"
+  ec2_internal_az    = "us-east-1b"
+  ec2_jumphost_az    = "us-east-1b"
 
   tgw_default_route_association = true
 }

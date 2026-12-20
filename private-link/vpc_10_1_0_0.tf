@@ -102,7 +102,7 @@ resource "aws_route_table_association" "private_sub3_10_1_0_0" {
 }
 
 resource "aws_eip" "nat_gateway_10_1_0_0" {
-  vpc        = true
+  domain     = "vpc"
   depends_on = [aws_internet_gateway.gw_10_1_0_0]
 }
 
@@ -260,7 +260,7 @@ resource "aws_instance" "webserver_10_1_0_0" {
   subnet_id     = aws_subnet.private1_10_1_0_0.id
 
   vpc_security_group_ids = [
-//    aws_security_group.allow_vpc_10_1_0_0.id,
+    //    aws_security_group.allow_vpc_10_1_0_0.id,
     aws_security_group.webserver.id
   ]
 

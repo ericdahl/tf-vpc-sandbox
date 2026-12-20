@@ -9,7 +9,7 @@ module "base_vpc" {
 }
 
 resource "aws_eip" "fw" {
-  vpc        = true
+  domain     = "vpc"
   depends_on = [module.base_vpc.igw]
 }
 

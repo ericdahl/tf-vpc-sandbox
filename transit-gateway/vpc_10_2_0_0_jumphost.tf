@@ -45,7 +45,7 @@ resource "aws_security_group_rule" "vpc_10_2_0_0_jumphost_vpc" {
   from_port         = 0
   to_port           = 0
   protocol          = "-1"
-  cidr_blocks       = [
+  cidr_blocks = [
     aws_vpc.vpc_10_1_0_0.cidr_block,
     aws_vpc.vpc_10_2_0_0.cidr_block
   ]
