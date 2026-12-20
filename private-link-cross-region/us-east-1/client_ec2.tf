@@ -1,6 +1,6 @@
 resource "aws_instance" "client" {
   instance_type          = "t3.small"
-  ami                    = data.aws_ssm_parameter.amazon_linux_2.value
+  ami                    = data.aws_ssm_parameter.amazon_linux_2023.value
   subnet_id              = aws_subnet.client_public["us-east-1a"].id
   vpc_security_group_ids = [aws_security_group.client.id]
   key_name               = aws_key_pair.default.key_name

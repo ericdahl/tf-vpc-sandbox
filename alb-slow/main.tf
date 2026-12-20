@@ -19,8 +19,8 @@ resource "aws_key_pair" "default" {
   public_key = var.public_key
 }
 
-data "aws_ssm_parameter" "ecs_amazon_linux_2" {
-  name = "/aws/service/ecs/optimized-ami/amazon-linux-2/recommended/image_id"
+data "aws_ssm_parameter" "ecs_amazon_linux_2023" {
+  name = "/aws/service/ecs/optimized-ami/amazon-linux-2023/recommended/image_id"
 }
 
 resource "aws_security_group" "ec2" {

@@ -291,10 +291,16 @@ resource "aws_flow_log" "flow_log_10_1_0_0" {
   log_destination_type = "s3"
   traffic_type         = "ALL"
   vpc_id               = aws_vpc.vpc_10_1_0_0.id
+
+  depends_on = [aws_s3_bucket_policy.flow_logs]
 }
 
 resource "aws_s3_bucket" "flow_logs" {
   bucket = "10-1-0-01-vpc-flow-log"
+}
+
+resource "aws_s3_bucket_policy" "flow_logs" {
+  bucket = aws_s3_bucket.flow_logs.bucket
 
   policy = <<EOF
 {

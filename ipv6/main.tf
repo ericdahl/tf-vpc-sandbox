@@ -47,7 +47,7 @@ resource "aws_route_table_association" "default" {
 }
 
 
-data "aws_ssm_parameter" "ecs_amazon_linux_2" {
+data "aws_ssm_parameter" "ecs_amazon_linux_2023" {
   name = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
 }
 
@@ -63,7 +63,7 @@ resource "aws_key_pair" "default" {
 resource "aws_instance" "default" {
 
   subnet_id     = aws_subnet.default.id
-  ami           = data.aws_ssm_parameter.ecs_amazon_linux_2.value
+  ami           = data.aws_ssm_parameter.ecs_amazon_linux_2023.value
   instance_type = "t3.small"
 
   vpc_security_group_ids = [aws_security_group.default.id]

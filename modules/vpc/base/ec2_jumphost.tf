@@ -1,5 +1,5 @@
 resource "aws_instance" "jumphost" {
-  ami           = data.aws_ssm_parameter.amazon_linux_2.value
+  ami           = data.aws_ssm_parameter.amazon_linux_2023.value
   instance_type = "t3a.nano"
   subnet_id     = aws_subnet.public[var.ec2_jumphost_az].id
 
