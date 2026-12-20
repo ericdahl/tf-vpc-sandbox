@@ -1,6 +1,6 @@
 
 resource "aws_instance" "jumphost_us_east_1d" {
-  ami           = data.aws_ssm_parameter.amazon_linux_2.value
+  ami           = data.aws_ssm_parameter.amazon_linux_2023.value
   instance_type = "t3a.nano"
   subnet_id     = module.vpc_b_c_d["10.2.0.0/16"].subnets.public["us-east-1d"].id
 

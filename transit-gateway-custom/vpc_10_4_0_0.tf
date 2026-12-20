@@ -190,7 +190,7 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "r10_4_0_0" {
 }
 
 resource "aws_instance" "r10_4_0_0_jumphost" {
-  ami           = data.aws_ssm_parameter.amazon_linux_2.value
+  ami           = data.aws_ssm_parameter.amazon_linux_2023.value
   instance_type = "t2.small"
   subnet_id     = aws_subnet.r10_4_0_0_public1.id
 

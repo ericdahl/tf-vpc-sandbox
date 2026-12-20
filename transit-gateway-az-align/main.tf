@@ -47,7 +47,7 @@ module "vpc_b_c_d" {
 }
 
 resource "aws_instance" "jumphost_vpc_a_b_c_2" {
-  ami           = data.aws_ssm_parameter.amazon_linux_2.value
+  ami           = data.aws_ssm_parameter.amazon_linux_2023.value
   instance_type = "t3a.nano"
   subnet_id     = module.vpc_a_b_c["10.1.0.0/16"].subnets.public["us-east-1b"].id
 
@@ -62,8 +62,8 @@ resource "aws_instance" "jumphost_vpc_a_b_c_2" {
   }
 }
 
-data "aws_ssm_parameter" "amazon_linux_2" {
-  name = "/aws/service/ami-amazon-linux-latest/amzn2-ami-hvm-x86_64-gp2"
+data "aws_ssm_parameter" "amazon_linux_2023" {
+  name = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
 }
 
 

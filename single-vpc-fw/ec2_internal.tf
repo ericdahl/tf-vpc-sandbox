@@ -1,5 +1,5 @@
 resource "aws_instance" "internal" {
-  ami           = data.aws_ssm_parameter.amazon_linux_2.value
+  ami           = data.aws_ssm_parameter.amazon_linux_2023.value
   instance_type = "t3a.nano"
   subnet_id     = aws_subnet.private["us-east-1a"].id
 

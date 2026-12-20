@@ -25,15 +25,15 @@
 #  strategy = "cluster"
 #}
 #
-#data "aws_ssm_parameter" "amazon_linux_2" {
-#  name = "/aws/service/ami-amazon-linux-latest/amzn2-ami-hvm-x86_64-gp2"
+#data "aws_ssm_parameter" "amazon_linux_2023" {
+#  name = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
 #}
 #
 #resource "aws_instance" "perf_testing" {
 #  count           = 2
 #  placement_group = aws_placement_group.default.id
 #
-#  ami                    = data.aws_ssm_parameter.amazon_linux_2.value
+#  ami                    = data.aws_ssm_parameter.amazon_linux_2023.value
 #  subnet_id              = module.vpc_dev["10.1.0.0/16"].subnets["private"]["us-east-1a"].id
 #  vpc_security_group_ids = [aws_security_group.perf_test.id]
 #  instance_type          = "c5n.large"

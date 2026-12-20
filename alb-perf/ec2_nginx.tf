@@ -1,6 +1,6 @@
 resource "aws_instance" "nginx" {
   subnet_id     = aws_subnet.public["us-east-1a"].id
-  ami           = data.aws_ssm_parameter.ecs_amazon_linux_2.value
+  ami           = data.aws_ssm_parameter.ecs_amazon_linux_2023.value
   instance_type = "t3.small"
 
   vpc_security_group_ids = [aws_security_group.nginx.id]
@@ -9,7 +9,7 @@ resource "aws_instance" "nginx" {
   user_data = <<EOF
 #!/bin/bash
 
-amazon-linux-extras install -y nginx1
+dnf install -y nginx
 systemctl start nginx.service
 EOF
 
